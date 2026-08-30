@@ -24,7 +24,7 @@ class TestRegistration:
         assert driver.find_element(*TestLocators.button_register).is_displayed()
         
     # Регистрация аккаунта при вводе НЕвалидного по длине значения в поле "Пароль"
-    @pytest.mark.parametrize('wrong_password', ['12345'])
+    @pytest.mark.parametrize('wrong_password', ['12345', 'S', ''])
     def test_registration_invalid_length_password_failed_submit(self, driver, wrong_password):
         random_email = create_random_email()
         driver.find_element(*TestLocators.button_login_in_main).click()
